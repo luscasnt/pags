@@ -1,0 +1,110 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #4b0082;
+    perspective: 2000px;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bola-laranja {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background-color: #ff9800;
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 0 50px rgba(0,0,0,0.2);
+}
+
+.deck-paginas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 280px;
+    z-index: 2;
+    /* Centralizado e levemente abaixo do meio do círculo */
+    transform: translate(-50%, -35%); 
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.pagina {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 8px 8px 20px rgba(0,0,0,0.25);
+    padding: 25px;
+    box-sizing: border-box;
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    backface-visibility: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Texto invisível inicialmente */
+.pagina h3, .pagina p {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    text-align: center;
+}
+
+/* --- ESTADO INICIAL (Fechadas) --- */
+.p1 { z-index: 5; transform: rotateX(55deg) rotateZ(-40deg) translateZ(80px); }
+.p2 { z-index: 4; background: rgba(255, 255, 255, 0.75); transform: rotateX(55deg) rotateZ(-40deg) translateZ(40px); }
+.p3 { z-index: 3; background: rgba(255, 255, 255, 0.45); transform: rotateX(55deg) rotateZ(-40deg) translateZ(0px); }
+
+/* --- ESTADO HOVER (Abertas e Separadas) --- */
+
+.deck-paginas:hover .pagina {
+    background: white;
+    opacity: 1;
+    /* Alinha todas no mesmo nível vertical e profundidade */
+    transform: rotateX(0deg) rotateZ(0deg) translateZ(250px) translateY(-15%) scale(1.3);
+}
+
+.deck-paginas:hover h3, .deck-paginas:hover p {
+    opacity: 1;
+    transition-delay: 0.3s;
+}
+
+.deck-paginas:hover .p1 {
+    /* Afasta bem para a esquerda */
+    transform: rotateX(0deg) rotateZ(0deg) translateZ(250px) translateX(-160%) translateY(-15%) scale(1.3);
+}
+
+.deck-paginas:hover .p2 {
+    /* Fica no centro */
+    transform: rotateX(0deg) rotateZ(0deg) translateZ(250px) translateX(0%) translateY(-15%) scale(1.3);
+}
+
+.deck-paginas:hover .p3 {
+    /* Afasta bem para a direita */
+    transform: rotateX(0deg) rotateZ(0deg) translateZ(250px) translateX(160%) translateY(-15%) scale(1.3);
+}
+
+/* Estilização do Conteúdo */
+h3 {
+    font-size: 16px;
+    color: #ff9800;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 5px;
+}
+
+p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+}
